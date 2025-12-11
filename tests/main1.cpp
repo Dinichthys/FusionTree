@@ -33,21 +33,25 @@ int main() {
         }
     }
 
-    unsigned int aux = 0;
-    unsigned long long start = __rdtscp(&aux);
-    for (fusion_tree_elem_t i = 0; i < 10'000; i++) {
-        FusionTreeInsert(&fusion_tree, i);
-        // FusionTreeDump(&fusion_tree);
-    }
-    fprintf(stderr, "%llu \n", __rdtscp(&aux) - start);
-    fprintf(stderr, "first stopped\n");
-    start = __rdtscp(&aux);
-    for (b_tree_elem_t i = 0; i < 10'000; i++) {
-        BTreeInsert(&btree, i);
-        // BTreeDump(&btree);
-    }
-    fprintf(stderr, "%llu \n", __rdtscp(&aux) - start);
-    fprintf(stderr, "second stopped\n");
+    // for (fusion_tree_elem_t i = 0; i < 100; i++) {
+    //     FusionTreeInsert(&fusion_tree, i);
+    //     FusionTreeDump(&fusion_tree);
+    // }
+    // unsigned int aux = 0;
+    // unsigned long long start = __rdtscp(&aux);
+    // for (fusion_tree_elem_t i = 0; i < 10'000; i++) {
+    //     FusionTreeInsert(&fusion_tree, i);
+    //     // FusionTreeDump(&fusion_tree);
+    // }
+    // fprintf(stderr, "%llu \n", __rdtscp(&aux) - start);
+    // fprintf(stderr, "first stopped\n");
+    // start = __rdtscp(&aux);
+    // for (b_tree_elem_t i = 0; i < 10'000; i++) {
+    //     BTreeInsert(&btree, i);
+    //     // BTreeDump(&btree);
+    // }
+    // fprintf(stderr, "%llu \n", __rdtscp(&aux) - start);
+    // fprintf(stderr, "second stopped\n");
 //
 //     for (b_tree_elem_t i = 0; i < 10; i++) {
 //         BTreeError error = BTreeDelete(&btree, i);
